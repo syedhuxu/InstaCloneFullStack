@@ -1,7 +1,49 @@
 const userModel = require("../models/user.model");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const login = async (req, res) => {
+
+const registerController = async (req, res) => {
+  const { username, email, password, bio, profileImage } = req.body;
+
+  const isUserAlreadyExists = await userModel.findOne({
+    $or: [{ email }, { username }],
+  });
+
+  if (isUserAlreadyExists) {
+    return res.status(400).json({
+      message: `User already exists with this ${isUserAlreadyExists.email === email ? "email" : "username"}`,
+    });
+  }
+
+  const hash = await bcrypt.hash(password, 10);
+
+  const user = await userModel.create({
+    username,
+    email,
+    password: hash,
+    bio,
+    profileImage,
+  });
+
+  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+    expiresIn: "1d",
+  });
+
+  res.cookie("token", token);
+
+  res.status(201).json({
+    message: "User registered successfully",
+    user: {
+      id: user._id,
+      email: user.email,
+      username: user.username,
+      bio: user.bio,
+      profileImage: user.profileImage,
+    },
+  });
+};
+
+const loginController = async (req, res) => {
   const { username, email, password } = req.body;
 
   const user = await userModel.findOne({
@@ -41,5 +83,6 @@ const login = async (req, res) => {
 };
 
 module.exports = {
-  login,
+  loginController,
+  registerController,
 };
