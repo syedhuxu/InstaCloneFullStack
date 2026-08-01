@@ -43,6 +43,89 @@ const createPostController = async (req, res) => {
   });
 };
 
+const getPostController = async (req, res) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return res.status(404).json({
+      message: "token not found ",
+    });
+  }
+
+  let decoded = null;
+
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch (error) {
+    return res.status(403).json({
+      message: "Invalid Token",
+    });
+  }
+
+  const userId = decoded.id;
+
+  const posts = await postModel.find({
+    user: userId,
+  });
+
+  if (!posts) {
+    return res.status(404).json({
+      message: "Post Not Found",
+    });
+  }
+
+  return res.status(200).json({
+    message: "Posts fetched successfully",
+    posts,
+  });
+};
+
+const getPostDetailsController = async (req, res) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return res.status(404).json({
+      message: "token not found ",
+    });
+  }
+
+  let decoded = null;
+
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch (error) {
+    return res.status(403).json({
+      message: "Invalid Token",
+    });
+  }
+
+  const userId = decoded.id;
+  const postId = req.params.postId;
+
+  const post = await postModel.findById(postId);
+
+  if (!post) {
+    return res.status(404).json({
+      message: "Post Not Found",
+    });
+  }
+
+  const isUserValid = post.user.toString() === userId;
+
+  if (!isUserValid) {
+    return res.status(403).json({
+      message: "Invalid User",
+    });
+  }
+
+  return res.status(200).json({
+    message: "Post Details are here >>",
+    post,
+  });
+};
+
 module.exports = {
   createPostController,
+  getPostController,
+  getPostDetailsController,
 };
