@@ -29,9 +29,9 @@ const registerController = async (req, res) => {
     expiresIn: "1d",
   });
 
-  res.cookie("token", token);
+  res.cookie("Token", token);
 
-  res.status(201).json({
+  return res.status(201).json({
     message: "User registered successfully",
     user: {
       id: user._id,
@@ -68,9 +68,9 @@ const loginController = async (req, res) => {
     expiresIn: "1d",
   });
 
-  res.cookie("token", token);
+  res.cookie("Token", token);
 
-  res.status(200).json({
+  return res.status(200).json({
     message: "User logged in successfully",
     user: {
       id: user._id,
