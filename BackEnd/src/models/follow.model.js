@@ -3,14 +3,18 @@ const mongoose = require("mongoose");
 const followSchema = new mongoose.Schema(
   {
     follower: {
-      ref: "users",
-      type: mongoose.Schema.Types.ObjectId,
-      required: [true, "Follower Id is required"],
+      type: String,
     },
     followee: {
-      ref: "users",
-      type: mongoose.Schema.Types.ObjectId,
-      required: [true, "Following Id is required"],
+      type: String,
+    },
+    status: {
+      type: String,
+      default: "pending",
+      enum: {
+        values: ["pending", "accepted", "rejected"],
+        message: "status can only be pending, accepted or rejected",
+      },
     },
   },
   {
@@ -18,6 +22,8 @@ const followSchema = new mongoose.Schema(
   },
 );
 
-const followModel = mongoose.model("Follow", followSchema);
+followSchema.index({ follower: 1, followee: 1 }, { unique: true });
+
+const followModel = mongoose.model("follows", followSchema);
 
 module.exports = followModel;
