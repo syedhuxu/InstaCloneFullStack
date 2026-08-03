@@ -19,4 +19,10 @@ postRouter.get(
   postController.getPostDetailsController,
 );
 
+postRouter.post(
+  "/like/:postId",
+  identifyUserMiddleware,
+  postController.likePostController,
+);
+
 module.exports = postRouter;
