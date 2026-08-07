@@ -94,9 +94,39 @@ const likePostController = async (req, res) => {
   });
 };
 
+const unlikePostController = async (req, res) => {
+  const username = req.user.username;
+  const postId = req.params.postId;
+
+  const post = await postModel.findById(postId);
+
+  if (!post) {
+    return res.status(404).json({
+      message: "Post not found.",
+    });
+  }
+
+  const like = await likeModel.findOne({
+    post: postId,
+    user: username,
+  });
+
+  if (!like) {
+    return res.status(404).json({
+      message: "Like not found.",
+    });
+  }
+
+  await likeModel.findByIdAndDelete(like.id);
+
+  res.status(200).json({
+    message: "Post unliked successfully.",
+  });
+};
 module.exports = {
   createPostController,
   getPostController,
   getPostDetailsController,
   likePostController,
+  unlikePostController,
 };

@@ -25,4 +25,10 @@ postRouter.post(
   postController.likePostController,
 );
 
+postRouter.post(
+  "/unlike/:postId",
+  identifyUserMiddleware,
+  postController.unlikePostController,
+);
+
 module.exports = postRouter;
