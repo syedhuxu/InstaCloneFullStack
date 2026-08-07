@@ -26,4 +26,21 @@ userRouter.post(
   userController.unfollowUserController,
 );
 
+userRouter.get(
+  "/follow/requests",
+  identifyUser,
+  userController.checkFollowRequestsController,
+);
+
+userRouter.patch(
+  "/follow/:username/accept",
+  identifyUser,
+  userController.acceptFollowRequestController,
+);
+
+userRouter.patch(
+  "/follow/:username/reject",
+  identifyUser,
+  userController.rejectFollowRequestController,
+);
 module.exports = userRouter;
