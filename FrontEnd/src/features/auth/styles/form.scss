@@ -7,18 +7,20 @@ main {
   align-items: center;
 }
 
+@mixin flex-column($gap: 1rem) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
 .form-container {
   height: fit-content;
   min-width: 400px;
 
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  @include flex-column(1.5rem);
 
   form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    @include flex-column(1rem);
 
     input,
     button {

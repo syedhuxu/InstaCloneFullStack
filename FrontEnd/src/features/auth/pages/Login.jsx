@@ -11,13 +11,18 @@ const Login = () => {
   const { handleLogin, loading } = useAuth();
 
   if (loading) {
-    return <h1>Loading...</h1>;
+    return (
+      <main>
+        {" "}
+        <h1>Loading...</h1>;
+      </main>
+    );
   }
 
   function handleSubmit(e) {
     e.preventDefault();
     handleLogin(username, password).then((response) => {
-      console.log(response);
+      console.log(response.message);
       navigate("/");
     });
   }
