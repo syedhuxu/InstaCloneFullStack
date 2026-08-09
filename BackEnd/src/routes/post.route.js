@@ -31,4 +31,10 @@ postRouter.post(
   postController.unlikePostController,
 );
 
+postRouter.get(
+  "/feed",
+  identifyUserMiddleware,
+  postController.getFeedController,
+);
+
 module.exports = postRouter;
