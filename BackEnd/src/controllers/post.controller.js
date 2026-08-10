@@ -124,7 +124,7 @@ const unlikePostController = async (req, res) => {
   });
 };
 
-async function getFeedController(req, res) {
+const getFeedController = async (req, res) => {
   const user = req.user;
 
   const posts = await Promise.all(
@@ -144,7 +144,7 @@ async function getFeedController(req, res) {
     message: "posts fetched successfully.",
     posts,
   });
-}
+};
 
 module.exports = {
   createPostController,

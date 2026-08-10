@@ -6,27 +6,6 @@ const api = axios.create({
 });
 
 export async function getFeed() {
-  const response = await api.get("/api/posts/feed");
-  return response.data;
-}
-
-export async function createPost(imageFile, caption) {
-  const formData = new FormData();
-
-  formData.append("chacha", imageFile);
-  formData.append("caption", caption);
-
-  const response = await api.post("/api/posts", formData);
-
-  return response.data;
-}
-
-export async function likePost(postId) {
-  const response = await api.post("/api/posts/like/" + postId);
-  return response.data;
-}
-
-export async function unLikePost(postId) {
-  const response = await api.post("/api/posts/unlike/" + postId);
+  const response = await api.get("/api/post/feed");
   return response.data;
 }
