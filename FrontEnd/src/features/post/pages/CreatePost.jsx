@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import "../styles/createPost.scss";
-// import { usePost } from "../hook/usePost";
+import { usePost } from "../hooks/usePost";
 import { useNavigate } from "react-router";
 
 const CreatePost = () => {
@@ -9,24 +9,24 @@ const CreatePost = () => {
 
   const navigate = useNavigate();
 
-  //   const { loading, handleCreatePost } = usePost();
+  const { loading, handleCreatePost } = usePost();
 
   async function handleSubmit(e) {
     e.preventDefault();
     const file = postImageInputFieldRef.current.files[0];
 
-    // await handleCreatePost(file, caption);
+    await handleCreatePost(file, caption);
 
     navigate("/");
   }
 
-  //   if (loading) {
-  //     return (
-  //       <main>
-  //         <h1>creating post</h1>
-  //       </main>
-  //     );
-  //   }
+  if (loading) {
+    return (
+      <main>
+        <h1>Creating post...</h1>
+      </main>
+    );
+  }
 
   return (
     <main className="create-post-page">

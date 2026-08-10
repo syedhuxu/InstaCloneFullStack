@@ -112,8 +112,8 @@ const unlikePostController = async (req, res) => {
   });
 
   if (!like) {
-    return res.status(404).json({
-      message: "Like not found.",
+    return res.status(400).json({
+      message: "Post not liked.",
     });
   }
 

@@ -1,18 +1,21 @@
-const Post = ({ user, post }) => {
+const Post = ({ user, post, handleLike, handleUnLike }) => {
   return (
     <div className="post">
       <div className="user">
         <div className="img-wrapper">
-          <img src={user.profileImage} alt="" />
+          <img src={user.profileImage} alt={user.username} />
         </div>
         <p>{user.username}</p>
       </div>
-      <img src={post.imgUrl} alt="" />
+      <img src={post.imgUrl} alt={post.caption} />
       <div className="icons">
         <div className="left">
           <button>
             <svg
               className={post.isLiked ? "like" : ""}
+              onClick={() => {
+                post.isLiked ? handleUnLike(post._id) : handleLike(post._id);
+              }}
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
