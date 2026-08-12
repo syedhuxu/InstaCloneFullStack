@@ -43,4 +43,6 @@ userRouter.patch(
   identifyUser,
   userController.rejectFollowRequestController,
 );
+
+userRouter.get("/followers/get", identifyUser, userController.getAllFollowers);
 module.exports = userRouter;
