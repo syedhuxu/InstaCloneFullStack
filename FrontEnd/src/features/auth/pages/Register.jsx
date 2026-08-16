@@ -1,14 +1,28 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import axios from "axios";
-
+import { useAuth } from "../hooks/useAuth";
+import { useNavigate } from "react-router";
 const Register = () => {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
+  const { handleRegister, loading } = useAuth();
+  if (loading) {
+    return (
+      <main>
+        {" "}
+        <h1>Loading...</h1>;
+      </main>
+    );
+  }
   async function handleSubmit(e) {
     e.preventDefault();
+    handleRegister(username, email, password).then((response) => {
+      console.log(response);
+      navigate("/");
+    });
   }
 
   return (

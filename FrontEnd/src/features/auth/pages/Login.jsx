@@ -22,7 +22,7 @@ const Login = () => {
   function handleSubmit(e) {
     e.preventDefault();
     handleLogin(username, password).then((response) => {
-      console.log(response.message);
+      console.log(response);
       navigate("/");
     });
   }
